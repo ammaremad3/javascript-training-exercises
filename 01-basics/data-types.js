@@ -1,7 +1,7 @@
 console.log(typeof(100));          // "number"  رقم صحيح
 console.log(typeof(73.9));         // "number" -> رقم عشري 
 console.log(typeof(NaN));          // "number" -> NaN اختصار لـ Not a Number، إلا أنه قيمة خاصة تنتمي لنوع number في JavaScript
-console.log(typeof("Water"));      // "string" -> 
+console.log(typeof"Water");      // "string" -> 
 console.log(typeof(false));        // "boolean" -> قيمة منطقية
 console.log(typeof(9 != 11));      // "boolean" -> نتيجة المقارنة true ونوعها boolean
 

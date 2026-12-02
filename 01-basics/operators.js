@@ -33,16 +33,16 @@ console.log(average(7, 9, 2));
 
 
 // Discount
-function Discount(price, discountPercent) {
+function discount(price, discountPercent) {
     return price - (price * (discountPercent / 100));
 }
-console.log(Discount(150, 30)); 
+console.log(discount(150, 30)); 
 
 // Age limit
-function AgeLimit(age) {
+function ageLimit(age) {
     return age > 18 && age < 30;
 }
-console.log(AgeLimit(20)); 
+console.log(ageLimit(20)); 
 
 
 //  Exponential
