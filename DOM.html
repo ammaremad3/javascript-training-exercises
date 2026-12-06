@@ -1,0 +1,354 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>BMI Calculator</title>
+</head>
+<body>
+
+  <input type="number" id="weight" placeholder="Weight (kg)">
+  <input type="number" id="height" placeholder="Height (cm)">
+  <button id="calcBtn">Calculate</button>
+  <p id="result"></p>
+
+  <script>
+    const weightInput = document.querySelector("#weight");
+    const heightInput = document.querySelector("#height");
+    const calcBtn = document.querySelector("#calcBtn");
+    const resultEl = document.querySelector("#result");
+
+    calcBtn.addEventListener("click", () => {
+      const weight = Number(weightInput.value);
+      const heightM = Number(heightInput.value) / 100;
+
+      if (!Number.isFinite(weight) || !Number.isFinite(heightM) || weight <= 0 || heightM <= 0) {
+        resultEl.textContent = "Please enter valid weight and height.";
+        return;
+      }
+
+      const bmi = weight / (heightM ** 2);
+      resultEl.textContent = `BMI: ${bmi.toFixed(2)}`;
+    });
+  </script>
+
+</body>
+</html> -->
+
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>2-Column Kanban</title>
+</head>
+<body>
+
+  <input type="text" id="taskInput" placeholder="Enter task...">
+  <button id="addBtn">Add Card</button>
+
+  <div id="board";>
+    <div id="todoCol">
+      <h3>To Do</h3>
+    </div>
+    <div id="doneCol">
+      <h3>Done</h3>
+    </div>
+  </div>
+
+  <script>
+    const taskInput = document.querySelector("#taskInput");
+    const addBtn = document.querySelector("#addBtn");
+    const todoCol = document.querySelector("#todoCol");
+    const board = document.querySelector("#board");
+
+    addBtn.addEventListener("click", () => {
+      const text = taskInput.value.trim();
+      if (!text) return;
+
+      const card = document.createElement("div");
+      card.className = "card";
+
+      const span = document.createElement("span");
+      span.textContent = text + " ";
+
+      const delBtn = document.createElement("button");
+      delBtn.textContent = "Delete";
+      delBtn.className = "delete-btn";
+
+      card.append(span, delBtn);
+      todoCol.appendChild(card);
+
+      taskInput.value = "";
+    });
+
+    board.addEventListener("click", (event) => {
+      if (event.target.classList.contains("delete-btn")) {
+        event.target.closest(".card").remove();
+      }
+    });
+  </script>
+
+</body>
+</html> -->
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Light / Dark Theme Toggle</title>
+  <style>
+    :root {
+      --bg-color: #ffffff;
+      --text-color: #1a1a1a;
+      --card-bg: #f0f0f0;
+      --btn-bg: #ff7900;
+      --btn-text: #ffffff;
+      --media-filter: brightness(1);
+    }
+
+    body.dark-theme {
+      --bg-color: #121212;
+      --text-color: #f5f5f5;
+      --card-bg: #1e1e1e;
+      --btn-bg: #bb86fc;
+      --btn-text: #121212;
+      --media-filter: brightness(0.8);
+    }
+
+    body {
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      font-family: Arial, sans-serif;
+      transition: background-color 0.3s, color 0.3s;
+      padding: 20px;
+    }
+
+    .card {
+      background-color: var(--card-bg);
+      padding: 15px;
+      margin-top: 15px;
+      border-radius: 8px;
+      width: 280px;
+    }
+
+    button {
+      background-color: var(--btn-bg);
+      color: var(--btn-text);
+      border: none;
+      padding: 10px 15px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    img {
+      filter: var(--media-filter);
+      border-radius: 6px;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <button id="themeBtn">Switch to Dark Mode</button>
+
+  <div class="card">
+    <h3>Sample Card</h3>
+    <p>This text, background, and media adapt automatically to the active theme.</p>
+    <img src="https://via.placeholder.com/250x120" alt="Sample Media">
+  </div>
+
+  <script>
+    const themeBtn = document.querySelector("#themeBtn");
+
+    themeBtn.addEventListener("click", () => {
+      document.body.classList.toggle("dark-theme");
+
+      const isDark = document.body.classList.contains("dark-theme");
+      themeBtn.textContent = isDark ? "Switch to Light Mode" : "Switch to Dark Mode";
+    });
+  </script>
+
+</body>
+</html> -->
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Add & Edit List Items</title>
+</head>
+<body>
+
+  <input type="text" id="itemInput" placeholder="Enter item...">
+  <button id="addBtn">Add</button>
+
+  <ul id="itemsList"></ul>
+
+  <script>
+    const itemInput = document.querySelector("#itemInput");
+    const addBtn = document.querySelector("#addBtn");
+    const itemsList = document.querySelector("#itemsList");
+
+    addBtn.addEventListener("click", () => {
+      const text = itemInput.value.trim();
+      if (!text) return;
+
+      const li = document.createElement("li");
+
+      const span = document.createElement("span");
+      span.textContent = text + " ";
+
+      const editBtn = document.createElement("button");
+      editBtn.textContent = "Edit";
+      editBtn.className = "edit-btn";
+
+      li.append(span, editBtn);
+      itemsList.appendChild(li);
+
+      itemInput.value = ""; 
+    });
+
+    itemsList.addEventListener("click", (event) => {
+      if (event.target.classList.contains("edit-btn")) {
+        const btn = event.target;
+        const li = btn.closest("li");   
+        const span = li.querySelector("span");
+
+        if (btn.textContent === "Edit") {
+          span.contentEditable = "plaintext-only";
+          span.focus();
+          btn.textContent = "Save";
+        } else {
+              if (!span.textContent.trim()) {
+            span.textContent = "Untitled item ";
+          }
+          span.contentEditable = "false";
+          btn.textContent = "Edit";
+        }
+      }
+    });
+  </script>
+
+</body>
+</html> -->
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>8-Card Country Flip Grid</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      background-color: #f4f4f9;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(4, 160px);
+      gap: 20px;
+    }
+
+    .card {
+      width: 160px;
+      height: 160px;
+      perspective: 1000px;
+      cursor: pointer;
+    }
+
+    .card-inner {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transition: transform 0.6s;
+      transform-style: preserve-3d;
+    }
+
+    .card.flipped .card-inner {
+      transform: rotateY(180deg);
+    }
+
+    .card-front, .card-back {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+      overflow: hidden;
+    }
+
+    .card-front {
+      background-color: #ff7900;
+      color: white;
+      font-size: 20px;
+      font-weight: bold;
+    }
+
+    .card-back {
+      background-color: white;
+      transform: rotateY(180deg);
+    }
+
+    .card-back img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="grid" class="grid"></div>
+
+  <script>
+   const countries = [
+  { name: "Jordan", image: "https://images.unsplash.com/photo-1580834341580-8c17a3a630ca?w=400" },
+  { name: "Egypt", image: "https://images.unsplash.com/photo-1539768942893-daf53e448371?w=400" },
+  { name: "France", image: "https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=400" },
+  { name: "Japan", image: "https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?w=400" },
+  { name: "Italy", image: "https://images.unsplash.com/photo-1515542622106-78bda8ba0e5b?w=400" },
+  { name: "Brazil", image: "https://images.unsplash.com/photo-1483729558449-99ef09a8c325?w=400" },
+  { name: "Spain", image: "https://images.unsplash.com/photo-1543783207-ec64e4d95325?w=400" },
+  { name: "Canada", image: "https://images.unsplash.com/photo-1503614472-8c93d56e92ce?w=400" }
+];
+
+    const grid = document.querySelector("#grid");
+
+    countries.forEach((country) => {
+      const card = document.createElement("div");
+      card.className = "card";
+
+      const inner = document.createElement("div");
+      inner.className = "card-inner";
+
+      const front = document.createElement("div");
+      front.className = "card-front";
+      front.textContent = country.name;
+
+      const back = document.createElement("div");
+      back.className = "card-back";
+
+      const img = document.createElement("img");
+      img.src = country.image;
+      img.alt = country.name;
+
+      back.appendChild(img);
+      inner.append(front, back);
+      card.appendChild(inner);
+      grid.appendChild(card);
+    });
+
+    grid.addEventListener("click", (event) => {
+      const clickedCard = event.target.closest(".card");
+      if (!clickedCard) return;
+
+      clickedCard.classList.toggle("flipped");
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,181 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Prevent Broken Images - jQuery</title>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+
+  <h3>Valid Image:</h3>
+  <img src="https://images.unsplash.com/photo-1580834341580-8c17a3a630ca?w=300" alt="Petra Jordan">
+
+  <h3>Broken Image (will disappear automatically):</h3>
+  <img src="https://example.com/broken-image-123.jpg" alt="Broken">
+
+  <script>
+    $("img").on("error", function () {
+      $(this).hide();
+    }).each(function () {
+      if (this.complete && this.naturalWidth === 0) {
+        $(this).trigger("error");
+      }
+    });
+  </script>
+
+</body>
+</html> -->
+
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Get Div Background Color - jQuery</title>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+
+  <div class="box" style="width: 100px; height: 100px; background-color: coral; display: inline-block; cursor: pointer;"></div>
+  <div class="box" style="width: 100px; height: 100px; background-color: #2ecc71; display: inline-block; cursor: pointer;"></div>
+  <div class="box" style="width: 100px; height: 100px; background-color: rgb(52, 152, 219); display: inline-block; cursor: pointer;"></div>
+
+  <p id="result">Click any box to see its background color.</p>
+
+  <script>
+    $(".box").on("click", function () {
+      const bgColor = $(this).css("background-color");
+      $("#result").text("Background Color: " + bgColor);
+    });
+  </script>
+
+</body>
+</html> -->
+
+
+
+
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Kanban Card Count - jQuery</title>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+
+  <input type="text" id="taskInput" placeholder="Enter task...">
+  <button id="addBtn">Add Card</button>
+
+  <div id="board" style="display: flex; gap: 40px; margin-top: 20px;">
+    <div id="todoCol">
+      <h3>To Do (<span id="todoCount">0</span>)</h3>
+    </div>
+
+    <div id="doneCol">
+      <h3>Done (<span id="doneCount">0</span>)</h3>
+    </div>
+  </div>
+
+  <script>
+    function updateCounts() {
+      const todoCards = $("#todoCol .card").length;
+      const doneCards = $("#doneCol .card").length;
+
+      $("#todoCount").text(todoCards);
+      $("#doneCount").text(doneCards);
+    }
+
+    updateCounts();
+
+    $("#addBtn").on("click", function () {
+      const text = $("#taskInput").val().trim();
+      if (!text) return;
+
+      const card = $(`
+        <div class="card">
+          <span></span>
+          <button class="move-btn">Move</button>
+          <button class="delete-btn">Delete</button>
+        </div>
+      `);
+
+      card.find("span").text(text + " ");
+
+      $("#todoCol").append(card);
+      $("#taskInput").val("");
+      updateCounts();
+    });
+
+    $("#board").on("click", ".delete-btn", function () {
+      $(this).closest(".card").remove();
+      updateCounts();
+    });
+
+    $("#board").on("click", ".move-btn", function () {
+      const card = $(this).closest(".card");
+      if (card.parent().is("#todoCol")) {
+        $("#doneCol").append(card);
+      } else {
+        $("#todoCol").append(card);
+      }
+      updateCounts();
+    });
+  </script>
+
+</body>
+</html> -->
+
+
+
+<!-- 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Remaining Characters Counter - jQuery</title>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+
+  <input type="text" id="textBox" maxlength="10" placeholder="Max 10 characters...">
+  <p>Characters left: <span id="remaining">10</span></p>
+
+  <script>
+    const maxChars = 10;
+
+    $("#textBox").on("input", function () {
+      const currentLength = $(this).val().length;
+      const left = maxChars - currentLength;
+
+      $("#remaining").text(left);
+    });
+  </script>
+
+</body>
+</html> -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Key Name Detector - jQuery</title>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+
+  <input type="text" id="singleCharBox" maxlength="1" placeholder="Type 1 key...">
+  <p id="keyMessage">Press any key inside the box.</p>
+
+  <script>
+    $("#singleCharBox").on("keydown", function (event) {
+      if ($(this).val().length === 1 && event.key.length === 1) {
+        $(this).val("");
+      }
+
+      const keyName = event.key === " " ? "Space" : event.key;
+      $("#keyMessage").text("You pressed: " + keyName);
+    });
+  </script>
+
+</body>
+</html>
